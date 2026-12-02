@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viral com IA: Método IucksZera</title>
+<meta name="description" content="Aprenda passo a passo a criar vídeos curtos que viralizam usando inteligência artificial. O método que fez +1 milhão de views em 10 dias com um perfil do zero.">
+<meta property="og:title" content="Viral com IA: Método IucksZera">
+<meta property="og:description" content="+1 milhão de views em 10 dias com perfil do zero. Aprenda o método passo a passo por R$15,90/mês.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#0b0614">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0614; --bg2:#130a22; --card:#1a0f2e; --line:rgba(255,255,255,.09);
+  --txt:#f4f0fb; --mut:#b5a9c9; --roxo:#8a2be2; --roxo2:#b06cff; --amarelo:#ffd600; --verde:#22c55e;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.anton{font-family:Anton,Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}
+.y{color:var(--amarelo)} .p{color:var(--roxo2)}
+section{padding:84px 0;position:relative}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(138,43,226,.18);border:1px solid rgba(176,108,255,.4);color:#e6d5ff;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+h2.t{font-size:clamp(30px,5vw,48px);margin:14px 0 14px}
+.sub{color:var(--mut);font-size:clamp(16px,2.2vw,18px);max-width:640px}
+.center{text-align:center}.center .sub{margin:0 auto}
+
+/* botão */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#ffe14d,#ffb800);color:#1a0b00;font-weight:800;font-size:18px;padding:19px 30px;border-radius:16px;box-shadow:0 10px 30px rgba(255,200,0,.35),inset 0 -3px 0 rgba(0,0,0,.15);position:relative;overflow:hidden;transition:transform .15s;text-align:center}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:brilho 2.8s infinite}
+@keyframes brilho{0%{left:-60%}55%,100%{left:130%}}
+.pulse{animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(255,200,0,.35)}50%{box-shadow:0 10px 50px rgba(255,200,0,.65)}}
+.mini{font-size:13px;color:var(--mut);margin-top:12px;display:flex;gap:14px;flex-wrap:wrap}
+.mini span::before{content:"✓ ";color:var(--verde);font-weight:800}
+
+/* hero */
+.hero{padding:34px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(600px 400px at 75% 30%,rgba(138,43,226,.45),transparent 70%),radial-gradient(500px 300px at 10% 10%,rgba(255,214,0,.12),transparent 70%);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px;position:relative}
+.logo{font-family:Anton,Impact;font-size:24px;letter-spacing:1px}
+.logoimg{height:56px;width:auto;filter:drop-shadow(0 4px 18px rgba(200,60,255,.45))}
+.logo b{color:var(--roxo2)} .logo i{font-style:normal;color:var(--amarelo)}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative}
+.hero h1{font-size:clamp(40px,6.6vw,74px);margin:18px 0 18px}
+.hero h1 .hl{background:linear-gradient(90deg,var(--amarelo),#ff9a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(17px,2.3vw,20px);color:#d9cfea;max-width:560px;margin-bottom:28px}
+.hero p.lead strong{color:#fff}
+.stats{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.stat .n{font-family:Anton,Impact;font-size:38px;color:var(--amarelo);line-height:1}
+.stat .l{font-size:13px;color:var(--mut);max-width:130px}
+
+/* celular */
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/19;margin:0 auto;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2b1a45,#0d0718);box-shadow:0 30px 80px rgba(138,43,226,.45),0 0 0 2px rgba(255,255,255,.08) inset}
+.phone .scr{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative;background:#000}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#000;border-radius:20px;z-index:3}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+.badge{position:absolute;z-index:4;background:rgba(18,10,32,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.badge .big{font-family:Anton;font-size:20px;color:var(--amarelo)}
+.b1{left:-34px;top:22%;animation:float 4s ease-in-out infinite}
+.b2{right:-30px;bottom:18%;animation:float 4.6s ease-in-out infinite .6s}
+
+/* faixa */
+.marq{background:var(--amarelo);color:#1a0b00;overflow:hidden;white-space:nowrap;padding:14px 0;transform:rotate(-1.5deg);margin:10px -20px 0;position:relative;z-index:2}
+.marq div{display:inline-block;animation:marq 26s linear infinite;font-family:Anton;font-size:22px;letter-spacing:1px}
+.marq span{margin:0 22px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* provas */
+.proofs{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:42px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative}
+.pcard img{width:100%;height:100%;object-fit:cover}
+.pcard .cap{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.75);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.pcard.wide{grid-row:span 2}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:36px auto 0}
+.money .pcard{box-shadow:0 20px 60px rgba(34,197,94,.18);border-color:rgba(34,197,94,.3)}
+.money .cap{background:rgba(22,101,52,.92);font-size:12px;white-space:nowrap;left:50%;transform:translateX(-50%)}
+.prof{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:28px;background:linear-gradient(135deg,rgba(138,43,226,.18),rgba(255,214,0,.06));border:1px solid rgba(176,108,255,.3);border-radius:24px;padding:28px}
+.prof img{border-radius:16px}
+.prof h3{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+
+/* exemplos */
+.exs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
+.ex{text-align:center}
+.ex .phone{width:100%;max-width:250px}
+.ex h4{margin-top:18px;font-size:17px}
+.ex p{color:var(--mut);font-size:14px}
+.views{display:inline-block;margin-top:6px;background:rgba(34,197,94,.15);color:#7ef0a8;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.step:hover{transform:translateY(-4px);border-color:rgba(176,108,255,.5)}
+.step .num{font-family:Anton;font-size:56px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--roxo2);opacity:.8}
+.step h3{font-size:19px;margin:10px 0 8px}
+.step p{color:var(--mut);font-size:15px}
+
+/* para quem */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.box{border-radius:var(--r);padding:28px;border:1px solid var(--line);background:var(--card)}
+.box.ok{border-color:rgba(34,197,94,.35)}
+.box h3{font-size:20px;margin-bottom:14px}
+.box li{list-style:none;padding:8px 0 8px 30px;position:relative;color:#ddd3ee}
+.box li::before{position:absolute;left:0;top:7px;font-weight:800}
+.box.ok li::before{content:"✓";color:var(--verde)}
+.box.no li::before{content:"✕";color:#ff5b5b}
+
+/* oferta */
+.offer{max-width:560px;margin:44px auto 0;background:linear-gradient(180deg,#1f1236,#140a24);border:2px solid var(--roxo);border-radius:28px;padding:34px 28px;text-align:center;position:relative;box-shadow:0 30px 90px rgba(138,43,226,.35)}
+.offer .rib{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--amarelo);color:#1a0b00;font-weight:800;font-size:13px;padding:6px 16px;border-radius:99px;white-space:nowrap}
+.offer ul{text-align:left;margin:22px 0 26px}
+.offer li{list-style:none;padding:9px 0 9px 32px;position:relative;border-bottom:1px dashed var(--line)}
+.offer li::before{content:"✓";position:absolute;left:4px;color:var(--verde);font-weight:800}
+.price{display:flex;align-items:flex-start;justify-content:center;gap:6px;margin:6px 0}
+.price .rs{font-size:22px;font-weight:800;margin-top:14px}
+.price .v{font-family:Anton;font-size:84px;line-height:1;color:var(--amarelo)}
+.price .c{font-size:28px;font-weight:800;margin-top:12px}
+.per{color:var(--mut);font-size:15px}
+.de{font-size:18px;color:var(--mut);margin-top:6px}.de s{color:#ff6b6b;font-weight:800;text-decoration-thickness:2px}
+.lim{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,91,91,.12);border:1px solid rgba(255,91,91,.4);color:#ffb3b3;font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px}
+.lim .dot{background:#ff5b5b;animation:none}
+.cafe{margin-top:6px;font-size:14px;color:#e6d5ff}
+.offer .btn{width:100%}
+.seguro{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:var(--mut)}
+
+/* garantia */
+.gar{display:flex;gap:26px;align-items:center;max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px}
+.selo{flex:0 0 120px;height:120px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#ffe14d,#ffb800);color:#1a0b00;font-family:Anton;font-size:20px;line-height:1.05;box-shadow:0 0 0 8px rgba(255,214,0,.15);animation:spin 18s linear infinite}
+.selo span{display:block;font-size:44px}
+@keyframes spin{50%{transform:rotate(8deg) scale(1.04)}}
+
+/* faq */
+.faq{max-width:780px;margin:40px auto 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;padding:20px 54px 20px 22px;font-weight:700;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--roxo2);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 22px 20px;color:var(--mut)}
+
+footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center}
+footer p{max-width:760px;margin:8px auto}
+
+/* barra fixa mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(11,6,20,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky .pr{font-size:12px;color:var(--mut);line-height:1.2}
+.sticky .pr b{display:block;font-size:18px;color:var(--amarelo)}
+.sticky .btn{flex:1;padding:14px 16px;font-size:16px}
+
+
+/* notificações de compra (dados reais em assets/vendas.js) */
+.toast{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:12px;max-width:320px;background:#fff;color:#14091f;border-radius:16px;padding:12px 16px 12px 12px;box-shadow:0 16px 40px rgba(0,0,0,.45);transform:translateX(-130%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.toast.show{transform:none}
+.toast .ic{flex:0 0 42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#22c55e,#16a34a);display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}
+.toast b{display:block;font-size:14px}
+.toast small{color:#6b5b7e;font-size:12px}
+@media (max-width:900px){.toast{bottom:88px;left:12px;max-width:calc(100% - 24px)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .hgrid{grid-template-columns:1fr;gap:40px;text-align:center}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .stats,.mini{justify-content:center}
+  .proofs{grid-template-columns:1fr 1fr}
+  .pcard.wide{grid-column:span 2;grid-row:auto}
+  .prof{grid-template-columns:1fr;text-align:center}
+  .exs{grid-template-columns:1fr;gap:44px}
+  .steps{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .sticky{display:flex}
+  .b1{left:-6px}.b2{right:-6px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  section{padding:64px 0}
+  .steps{grid-template-columns:1fr}
+  .gar{flex-direction:column;text-align:center}
+  .btn{width:100%;font-size:17px;padding:18px 20px}
+  .stat .n{font-size:32px}
+  .marq{margin:10px -16px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <img src="assets/logo.png" alt="IucksZera" class="logoimg">
+      <span class="tag"><span class="dot"></span> Vagas abertas</span>
+    </div>
+    <div class="hgrid">
+      <div class="rv">
+        <span class="tag">Vídeos virais feitos com Inteligência Artificial</span>
+        <h1 class="anton">Fiz <span class="hl">+1 milhão de views</span> em 10 dias com um perfil do zero</h1>
+        <p class="lead">E agora vou te mostrar <strong>o passo a passo exato</strong>: como achar o assunto que viraliza, escrever um roteiro que prende do primeiro ao último segundo, narrar com <strong>sua própria voz criada por IA</strong> e editar no formato que o algoritmo entrega.</p>
+        <a href="https://pay.cakto.com.br/4h5r3dq_1401025" class="btn pulse">QUERO APRENDER O MÉTODO ➜</a>
+        <div class="mini"><span>De <s>R$129,90</s> por R$15,90/mês</span><span>Acesso imediato</span><span>Cancele quando quiser</span></div>
+        <div class="stats">
+          <div class="stat"><div class="n" data-count="1000000" data-fmt="mi">0</div><div class="l">visualizações em 30 dias</div></div>
+          <div class="stat"><div class="n" data-count="168" data-suf=" mil">0</div><div class="l">views em um único vídeo</div></div>
+          <div class="stat"><div class="n" data-count="0">0</div><div class="l">seguidores quando comecei</div></div>
+        </div>
+      </div>
+      <div class="rv" style="position:relative">
+        <div class="phone float">
+          <div class="scr"><video src="assets/ex2.mp4" poster="assets/ex2.jpg" autoplay muted loop playsinline></video></div>
+        </div>
+        <div class="badge b1"><span><span class="big">162 mil</span><br>views</span></div>
+        <div class="badge b2"><span>Feito com IA<br><span class="big">em 1 dia</span></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="marq"><div>
+    <span>ROTEIRO QUE PRENDE</span><span>VOZ COM IA</span><span>EDIÇÃO DE RETENÇÃO</span><span>GANCHO NO 1º SEGUNDO</span><span>FINAL EM LOOP</span><span>PERFIL DO ZERO</span>
+    <span>ROTEIRO QUE PRENDE</span><span>VOZ COM IA</span><span>EDIÇÃO DE RETENÇÃO</span><span>GANCHO NO 1º SEGUNDO</span><span>FINAL EM LOOP</span><span>PERFIL DO ZERO</span>
+  </div></div>
+</header>
+
+<section id="provas">
+  <div class="wrap center">
+    <div class="rv">
+      <span class="tag">Prova real, print do meu perfil</span>
+      <h2 class="anton t">Os números <span class="y">não mentem</span></h2>
+      <p class="sub">Nada de print de outra pessoa. Esses são os resultados do meu perfil, criado do zero, usando exatamente o método que você vai aprender.</p>
+    </div>
+    <div class="prof rv">
+      <img src="assets/prova-perfil.jpg" alt="Painel do Instagram com 1 milhão de visualizações nos últimos 30 dias" loading="lazy">
+      <div>
+        <h3 class="anton">1,0 milhão de <span class="y">visualizações</span></h3>
+        <p class="sub">Perfil novo, sem rosto, sem anúncio, sem seguidores comprados. Só vídeos feitos com IA seguindo o método.</p>
+      </div>
+    </div>
+    <div class="proofs">
+      <div class="pcard wide rv"><img src="assets/prova-monumento.jpg" alt="Dois vídeos com 162 mil e 168 mil visualizações" loading="lazy"><span class="cap">162 mil + 168 mil views</span></div>
+      <div class="pcard rv"><img src="assets/prova-alien.jpg" alt="Vídeo com 163 mil visualizações" loading="lazy"><span class="cap">163 mil views</span></div>
+      <div class="pcard rv"><img src="assets/prova-arnold.jpg" alt="Vídeo com 168 mil visualizações" loading="lazy"><span class="cap">168 mil views</span></div>
+    </div>
+    <div class="rv" style="margin-top:70px">
+      <span class="tag">Views que viram dinheiro</span>
+      <h2 class="anton t">E a atenção vira <span class="y">faturamento</span></h2>
+      <p class="sub">Audiência é ativo. Esses são prints reais das minhas vendas: atenção bem usada vira renda.</p>
+    </div>
+    <div class="money">
+      <div class="pcard rv"><img src="assets/prova-receita.jpg" alt="Painel com R$2.287,79 de receita nos últimos 30 dias" loading="lazy"><span class="cap">R$2.287 em 30 dias</span></div>
+      <div class="pcard rv"><img src="assets/prova-vendas.jpg" alt="Notificações de vendas aprovadas na Cakto" loading="lazy"><span class="cap">Vendas aprovadas</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="exemplos" style="background:var(--bg2)">
+  <div class="wrap center">
+    <div class="rv">
+      <span class="tag">Feitos com o método</span>
+      <h2 class="anton t">Vídeos que você vai <span class="p">aprender a fazer</span></h2>
+      <p class="sub">Olha o começo desses vídeos: o espectador é fisgado no primeiro segundo e fica até o fim. É isso que faz o algoritmo te entregar pra milhares de pessoas.</p>
+    </div>
+    <div class="exs">
+      <div class="ex rv"><div class="phone"><div class="scr"><video src="assets/ex1.mp4" poster="assets/ex1.jpg" muted loop playsinline autoplay></video></div></div><h4>O mistério que ninguém resolveu</h4><span class="views">168 mil views</span></div>
+      <div class="ex rv"><div class="phone"><div class="scr"><video src="assets/ex2.mp4" poster="assets/ex2.jpg" muted loop playsinline autoplay></video></div></div><h4>Corpos dentro do monumento</h4><span class="views">162 mil views</span></div>
+      <div class="ex rv"><div class="phone"><div class="scr"><video src="assets/ex3.mp4" poster="assets/ex3.jpg" muted loop playsinline autoplay></video></div></div><h4>O fim do mundo no GTA 6</h4><span class="views">Lançamento novo</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="wrap center">
+    <div class="rv">
+      <span class="tag">O método, passo a passo</span>
+      <h2 class="anton t">Do zero ao vídeo <span class="y">viral</span> em 6 passos</h2>
+      <p class="sub">Você não precisa saber editar, aparecer, nem ter equipamento caro. Só um computador ou celular e vontade de postar.</p>
+    </div>
+    <div class="steps" style="text-align:left">
+      <div class="step rv"><div class="num">01</div><h3>Ache o assunto que viraliza</h3><p>Como encontrar os temas que o público já está procurando, antes de todo mundo.</p></div>
+      <div class="step rv"><div class="num">02</div><h3>Roteiro que prende</h3><p>A estrutura que segura a pessoa: gancho no 1º segundo, ritmo rápido e um final que faz o vídeo rodar de novo.</p></div>
+      <div class="step rv"><div class="num">03</div><h3>Sua voz com IA</h3><p>Clone sua voz e gere narrações com emoção (empolgado, sussurrando, gritando) em minutos.</p></div>
+      <div class="step rv"><div class="num">04</div><h3>Edição de retenção</h3><p>Tela cheia, uma troca de imagem por segundo, legendas animadas e localizações na tela.</p></div>
+      <div class="step rv"><div class="num">05</div><h3>Capa que dá clique</h3><p>Como montar a capa e o título que fazem a pessoa parar o dedo no feed.</p></div>
+      <div class="step rv"><div class="num">06</div><h3>Postar e escalar</h3><p>Como ler as métricas, descobrir onde as pessoas saem e transformar um viral em vários.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2)">
+  <div class="wrap center">
+    <div class="rv">
+      <h2 class="anton t">Isso é <span class="y">pra você</span>?</h2>
+    </div>
+    <div class="two" style="text-align:left">
+      <div class="box ok rv"><h3>É pra você se…</h3><ul>
+        <li>Quer crescer um perfil do zero, mesmo sem aparecer</li>
+        <li>Já tentou postar e os vídeos travam em poucas views</li>
+        <li>Quer usar IA pra produzir mais rápido e melhor</li>
+        <li>Quer criar uma renda extra com conteúdo</li>
+        <li>Nunca editou um vídeo na vida e quer aprender do básico</li>
+      </ul></div>
+      <div class="box no rv"><h3>Não é pra você se…</h3><ul>
+        <li>Procura dinheiro fácil sem colocar a mão na massa</li>
+        <li>Não tem disposição pra postar com frequência</li>
+        <li>Acha que vai viralizar sem testar e ajustar</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="oferta">
+  <div class="wrap center">
+    <div class="rv">
+      <span class="tag">Acesso completo</span>
+      <h2 class="anton t">Tudo isso por menos que <span class="y">um lanche</span></h2>
+    </div>
+    <div class="offer rv">
+      <div class="rib">OFERTA DE LANÇAMENTO</div>
+      <p class="anton" style="font-size:26px">Viral com IA<br><span class="p">Método IucksZera</span></p>
+      <ul>
+        <li>Plataforma com aulas passo a passo</li>
+        <li>Como clonar e usar sua voz com IA</li>
+        <li>Modelos de roteiro que prendem a atenção</li>
+        <li>Edição no formato de retenção, do zero</li>
+        <li>Como achar assuntos que viralizam</li>
+        <li>Aulas novas e atualizações do método todo mês</li>
+      </ul>
+      <div class="de">De <s>R$129,90</s> por apenas</div>
+      <div class="price"><span class="rs">R$</span><span class="v">15</span><span class="c">,90</span></div>
+      <div class="per">por mês · cancele quando quiser</div>
+      <div class="lim"><span class="dot"></span> Oferta válida por tempo limitado</div>
+      <div class="cafe">Dá uns <b>R$0,53 por dia</b>.</div>
+      <a href="https://pay.cakto.com.br/4h5r3dq_1401025" class="btn pulse" style="margin-top:22px">QUERO MEU ACESSO AGORA ➜</a>
+      <div class="seguro"><span>Pagamento seguro via Cakto</span><span>Acesso imediato</span><span>Pix ou cartão</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="gar rv">
+      <div class="selo"><div><span>7</span>DIAS DE<br>GARANTIA</div></div>
+      <div>
+        <h3 class="anton" style="font-size:28px;margin-bottom:8px">Risco zero pra você</h3>
+        <p class="sub">Entra, assiste às aulas e testa o método. Se em até 7 dias você achar que não é pra você, é só pedir o reembolso e devolvemos 100% do valor, sem perguntas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--bg2)">
+  <div class="wrap center">
+    <h2 class="anton t rv">Perguntas <span class="y">frequentes</span></h2>
+    <div class="faq" style="text-align:left">
+      <details class="rv"><summary>Preciso saber editar vídeo?</summary><p>Não. O método começa do zero e mostra cada etapa na tela, do roteiro ao vídeo pronto.</p></details>
+      <details class="rv"><summary>Preciso aparecer nos vídeos?</summary><p>Não. Os vídeos que fizeram mais de 1 milhão de views não mostram rosto nenhum. A narração é feita com sua voz criada por IA.</p></details>
+      <details class="rv"><summary>Serve só pra GTA ou games?</summary><p>Não. Usei GTA 6 como exemplo, mas a estrutura de roteiro, gancho e edição funciona pra curiosidades, histórias, mistérios, notícias e vários outros nichos.</p></details>
+      <details class="rv"><summary>Quais ferramentas vou usar?</summary><p>Ferramentas de IA para voz e roteiro, e um editor de vídeo. Mostro as opções gratuitas e as pagas, e você escolhe.</p></details>
+      <details class="rv"><summary>Vou ganhar dinheiro com certeza?</summary><p>Ninguém pode prometer isso com honestidade. O que eu te entrego é o método que funcionou pra mim. O resultado depende de você aplicar, postar e ajustar.</p></details>
+      <details class="rv"><summary>Como cancelo a assinatura?</summary><p>Quando quiser, direto pela Cakto, sem multa e sem fidelidade.</p></details>
+      <details class="rv"><summary>Como recebo o acesso?</summary><p>Assim que o pagamento é aprovado, você recebe o acesso à plataforma no seu e-mail.</p></details>
+    </div>
+    <div class="rv" style="margin-top:40px"><a href="https://pay.cakto.com.br/4h5r3dq_1401025" class="btn pulse">COMEÇAR AGORA POR R$15,90 ➜</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="IucksZera" class="logoimg" style="margin:0 auto 14px;height:48px">
+    <p>Os resultados mostrados (visualizações e faturamento) são do autor e não representam garantia de resultado. Cada pessoa terá resultados diferentes, dependendo da dedicação e da aplicação do método.</p>
+    <p>Gameplays usadas nos vídeos de exemplo com crédito aos canais originais. Este produto não é afiliado à Rockstar Games, ao Instagram nem ao YouTube.</p>
+    <p>© <span id="ano"></span> IucksZera · Todos os direitos reservados</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="pr"><s>R$129,90</s><b>R$15,90/mês</b></div>
+  <a href="https://pay.cakto.com.br/4h5r3dq_1401025" class="btn">QUERO ACESSAR ➜</a>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"><div class="ic">✓</div><div><b id="tN"></b><small id="tT"></small></div></div>
+<script src="assets/vendas.js"></script>
+<script>
+document.getElementById('ano').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function fmt(n,el){if(el.dataset.fmt==='mi')return n>=1e6?'+1 MI':'+'+Math.floor(n/1000)+' MIL';return Math.floor(n)+(el.dataset.suf||'')}
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,t0=performance.now(),d=1600;
+  (function f(t){const p=Math.min(1,(t-t0)/d),v=end*(1-Math.pow(1-p,3));el.textContent=fmt(v,el);if(p<1)requestAnimationFrame(f)})(t0);co.unobserve(el)}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+const st=document.getElementById('sticky'),of=document.getElementById('oferta');
+addEventListener('scroll',()=>{const r=of.getBoundingClientRect();st.classList.toggle('show',scrollY>500&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
+document.querySelectorAll('video').forEach(v=>{v.play&&v.play().catch(()=>{})});
+
+(function(){const L=(window.COMPRAS_REAIS||[]).filter(c=>c&&c.nome);if(!L.length)return;
+const t=document.getElementById('toast'),n=document.getElementById('tN'),q=document.getElementById('tT');let i=0;
+function mask(nm){const p=nm.trim().split(/\s+/);return p[0]+(p.length>1?' ****':'')}
+function show(){const c=L[i++%L.length];n.textContent=mask(c.nome)+' acabou de comprar';q.textContent=[c.cidade,c.quando].filter(Boolean).join(' · ')||'Viral com IA: Método IucksZera';
+t.classList.add('show');setTimeout(()=>t.classList.remove('show'),5000)}
+setTimeout(()=>{show();setInterval(show,14000)},6000)})();
+</script>
+</body>
+</html>

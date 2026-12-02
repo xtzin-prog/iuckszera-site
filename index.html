@@ -6,7 +6,7 @@
 <title>Viral com IA: Método IucksZera</title>
 <meta name="description" content="Aprenda passo a passo a criar vídeos curtos que viralizam usando inteligência artificial. O método que fez +1 milhão de views em 10 dias com um perfil do zero.">
 <meta property="og:title" content="Viral com IA: Método IucksZera">
-<meta property="og:description" content="+1 milhão de views em 10 dias com perfil do zero. Aprenda o método passo a passo por R$15,90/mês.">
+<meta property="og:description" content="+1 milhão de views em 10 dias com perfil do zero. Aprenda o método passo a passo.">
 <meta property="og:image" content="assets/og.jpg">
 <meta name="theme-color" content="#0b0614">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,7 +212,7 @@ footer p{max-width:760px;margin:8px auto}
         <h1 class="anton">Fiz <span class="hl">+1 milhão de views</span> em 10 dias com um perfil do zero</h1>
         <p class="lead">E agora vou te mostrar <strong>o passo a passo exato</strong>: como achar o assunto que viraliza, escrever um roteiro que prende do primeiro ao último segundo, narrar com <strong>sua própria voz criada por IA</strong> e editar no formato que o algoritmo entrega.</p>
         <a href="https://pay.cakto.com.br/4h5r3dq_1401025" class="btn pulse">QUERO APRENDER O MÉTODO ➜</a>
-        <div class="mini"><span>De <s>R$129,90</s> por R$15,90/mês</span><span>Acesso imediato</span><span>Cancele quando quiser</span></div>
+        <div class="mini"><span>Acesso imediato</span><span>Cancele quando quiser</span></div>
         <div class="stats">
           <div class="stat"><div class="n" data-count="1000000" data-fmt="mi">0</div><div class="l">visualizações em 30 dias</div></div>
           <div class="stat"><div class="n" data-count="168" data-suf=" mil">0</div><div class="l">views em um único vídeo</div></div>
@@ -398,7 +398,7 @@ footer p{max-width:760px;margin:8px auto}
 </footer>
 
 <div class="sticky" id="sticky">
-  <div class="pr"><s>R$129,90</s><b>R$15,90/mês</b></div>
+  <div class="pr" id="stPr">Acesso imediato<b>Vagas abertas</b></div>
   <a href="https://pay.cakto.com.br/4h5r3dq_1401025" class="btn">QUERO ACESSAR ➜</a>
 </div>
 
@@ -413,7 +413,7 @@ const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   (function f(t){const p=Math.min(1,(t-t0)/d),v=end*(1-Math.pow(1-p,3));el.textContent=fmt(v,el);if(p<1)requestAnimationFrame(f)})(t0);co.unobserve(el)}),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
 const st=document.getElementById('sticky'),of=document.getElementById('oferta');
-addEventListener('scroll',()=>{const r=of.getBoundingClientRect();st.classList.toggle('show',scrollY>500&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
+let viuPreco=false;addEventListener('scroll',()=>{const r=of.getBoundingClientRect();if(!viuPreco&&r.top<innerHeight*.6){viuPreco=true;document.getElementById('stPr').innerHTML='<s>R$129,90</s><b>R$15,90/mês</b>'}st.classList.toggle('show',scrollY>500&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
 document.querySelectorAll('video').forEach(v=>{v.play&&v.play().catch(()=>{})});
 
 (function(){const L=(window.COMPRAS_REAIS||[]).filter(c=>c&&c.nome);if(!L.length)return;
